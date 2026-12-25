@@ -1,0 +1,13 @@
+{
+  "name": "meimeng-christmas-tree",
+  "private": true,
+  "scripts": {
+    "build": "node build.cjs"
+  },
+  "dependencies": {
+    "@fontsource/playfair-display": "5.2.5",
+    "esbuild": "0.25.5",
+    "prettier": "2.8.8",
+    "three": "0.160.1"
+  }
+}

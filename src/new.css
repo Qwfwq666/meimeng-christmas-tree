@@ -1,0 +1,64 @@
+#aurora{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#tree{position:absolute;inset:0}
+#scene::after{background:linear-gradient(90deg,#010b1c68,transparent 34%,transparent 83%,#07112429),radial-gradient(ellipse at 50% 48%,transparent 49%,#03061954 100%)}
+#intro{background:transparent}
+.opening #scene{opacity:0}
+.kicker{color:#e7d1aa}
+h1{background-image:linear-gradient(110deg,#fffbea 12%,#ffe6aa 59%,#ffbca9 98%)}
+body #actions button,body .tools button,#hands button,#music,#skip,#show{backdrop-filter:none;-webkit-backdrop-filter:none;background-color:#07112099;border-color:#d8cfaf50}
+body #actions button:hover,body .tools button:hover,#hands button:hover,#music:hover,#skip:hover,body #actions [aria-expanded=true],body .tools [aria-expanded=true],#hands [aria-pressed=true],#music[aria-pressed=true]{background:#453f35c9;border-color:#edd19caa}
+.hint{backdrop-filter:none;-webkit-backdrop-filter:none;border-color:#bcd8ef20;color:#cbe1ea;background:#07122391}
+#profiles button[aria-pressed=true]{background:#edcf97;color:#171829}
+#profiles button{font-weight:500}
+#hud:has(#photos:not([hidden])) #source{display:none}
+#source{--code-top:27vh;position:absolute;top:var(--code-top);bottom:max(10vh,78px);left:var(--gap);width:min(27vw,445px);color:#d7ecf6;pointer-events:auto;display:flex;flex-direction:column;align-items:flex-start;font-family:Consolas,'SFMono-Regular','Liberation Mono',monospace;font-size:clamp(11px,min(1.012vw,1.73vh),17px);line-height:1.43;font-variant-ligatures:none;isolation:isolate}
+#source::before{content:'';position:absolute;inset:-30px -30px -34px calc(-1 * var(--gap));background:radial-gradient(ellipse 86% 76% at 24% 45%,#0011225a 10%,transparent 96%);pointer-events:none;z-index:-1}
+.sourceHeader{display:flex;gap:16px;align-items:center}
+#source button{padding:0;background:transparent;border:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;height:29px;font:inherit;letter-spacing:0;color:#d2e8ee}
+#codeToggle{font-weight:600!important;gap:8px;text-shadow:0 1px 3px #0005}
+#source button svg{width:14px;height:14px;color:inherit}
+#source #holdCode{width:26px;opacity:.62;transition:opacity .15s}
+#source button:hover,#source #holdCode:hover,#source #holdCode[aria-pressed=true]{opacity:1;color:#fff}
+.lightDot{width:5px;height:5px;background:#83f1da;box-shadow:0 0 7px #59f2d6c7;border-radius:100%;margin-right:2px}
+.slash{color:#94cadb}
+#source.collapsed{bottom:auto;width:auto}
+#source.collapsed::before,#source.collapsed #holdCode,#source.collapsed #codeWindow{display:none}
+#source.collapsed #codeToggle svg{transform:rotate(-90deg)}
+#codeWindow{margin-top:4px;flex:1;overflow:hidden;min-height:0;width:100%;mask-image:linear-gradient(transparent,#000 8%,#000 87%,transparent),linear-gradient(90deg,#000 78%,transparent 100%);mask-composite:intersect;touch-action:none;outline:none;opacity:.79;transition:opacity .26s}
+#codeWindow:hover,#codeWindow:focus-visible{opacity:1}
+#codeTrack{margin:0;position:relative;font:inherit;text-shadow:1px 1px 2px #001326b3;will-change:transform;user-select:text;cursor:text}
+#codeTrack code{font:inherit;display:block;padding-bottom:1.3em;color:#c5dce8}
+#codeTrack .fn{color:#baf3ea}
+#codeTrack .kw{color:#9dc8e6}
+#codeTrack .num{color:#f2d7ad}
+body.still #music i{animation:none}
+body.still #holdCode{display:none}
+#codeWindow:hover{mask-image:linear-gradient(transparent,#000 8%,#000 91%,transparent)}
+#codeTrack code{white-space:pre-wrap;overflow-wrap:anywhere}
+#codeWindow:focus-visible{outline:1px solid #81f4dc77}
+@media(min-width:761px) and (max-width:1120px) and (min-aspect-ratio:1/1) {#source{width:29vw;font-size:clamp(10px,1.15vw,13px)}}
+@media(max-height:650px) and (min-width:761px){
+  #source{bottom:40px;line-height:1.3}
+}
+@media(max-width:760px), (max-aspect-ratio:1/1){
+  #source{top:calc(var(--top) + 158px);font-size:12px}
+  #source:not(.collapsed){top:50%;transform:translateY(-50%);left:var(--gap);width:min(355px,calc(100% - var(--gap) * 2));bottom:auto;height:min(52%,440px);border:1px solid #badddd33;border-radius:14px;background:#031524eb;padding:10px 15px 14px;z-index:3}
+  #source:not(.collapsed)::before{display:none}
+  #source.collapsed{top:auto;bottom:calc(var(--low) + 42px)}
+  #source.collapsed #codeToggle{font-size:11px;opacity:.88}
+  #codeWindow{opacity:.94;mask-image:linear-gradient(transparent,#000 8%,#000 91%,transparent)}
+  #hud:has(#config:not([hidden])) #source{display:none}
+  #source .sourceHeader{justify-content:space-between;width:100%}
+  #codeTrack code{white-space:pre-wrap;overflow-wrap:anywhere}
+  #codeTrack{font-size:clamp(10px,2.78vw,12px)}
+}
+@media(max-height:480px) and (min-width:761px){
+  #source{bottom:var(--low);font-size:10px}
+  .tools{max-width:none;gap:6px}
+  .tools button{height:29px;font-size:11px;padding:0 8px;gap:4px}
+  #hud .wish{font-size:10px}
+}
+@media(max-height:480px) and (max-width:760px){
+  #source.collapsed{bottom:var(--low)}
+}
+@media(prefers-reduced-motion:reduce){#music i{animation:none}}

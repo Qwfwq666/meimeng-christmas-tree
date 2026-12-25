@@ -1,0 +1,5 @@
+* text=auto eol=lf
+*.png binary
+*.mp3 binary
+src/gesture.js -text -diff linguist-vendored
+index.html -text -diff linguist-generated
